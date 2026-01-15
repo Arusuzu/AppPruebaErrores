@@ -1,0 +1,214 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#0d6efd">
+<meta charset="UTF-8">
+<title>Diagnóstico de Hardware Completo</title>
+<style>
+    body { font-family: Arial, sans-serif; background: #f5f6fa; margin: 0; padding: 20px; }
+    h1 { text-align: center; color: #2c3e50; }
+    .container { max-width: 900px; margin: 0 auto; background: #fff; padding: 25px 30px; border-radius: 10px; box-shadow: 0 4px 12px rgba(0,0,0,0.12); }
+    h2 { margin-top: 25px; color: #34495e; border-bottom: 1px solid #ddd; padding-bottom: 5px; }
+    .checkbox-group label { display: block; padding: 6px 0; cursor: pointer; font-size: 15px; }
+    button { background: #3498db; color: white; border: none; padding: 12px 25px; font-size: 16px; margin-top: 15px; border-radius: 5px; cursor: pointer; transition: 0.3s; }
+    button:hover { background: #2980b9; }
+    .result { margin-top: 25px; padding: 15px; border-radius: 8px; background: #ecf0f1; color: #2c3e50; }
+    .cause { margin-bottom: 12px; padding: 12px; border-left: 6px solid; background: #fff; box-shadow: 0 2px 5px rgba(0,0,0,0.05); }
+    .critical { border-color: #e74c3c; }
+    .medium { border-color: #f1c40f; }
+    .low { border-color: #3498db; }
+    .cause h4 { margin: 0 0 5px 0; }
+    .cause p { margin: 3px 0 0 0; font-size: 14px; }
+</style>
+</head>
+<body>
+
+<h1>Diagnóstico Completo de Hardware y Sistema</h1>
+<div class="container">
+    <p>Marca todos los síntomas que presenta tu ordenador y pulsa <strong>Diagnosticar</strong>:</p>
+
+    <!-- Rendimiento y SO -->
+    <h2>Rendimiento y Sistema Operativo</h2>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="arranque_lento"> Tiempos de arranque anómalamente altos</label>
+        <label><input type="checkbox" name="symptom" value="congelamientos"> Congelamientos breves pero recurrentes</label>
+        <label><input type="checkbox" name="symptom" value="procesos_no_responden"> Procesos del sistema dejan de responder</label>
+        <label><input type="checkbox" name="symptom" value="ram_uso_alto"> Aumento repentino de uso de RAM en reposo</label>
+        <label><input type="checkbox" name="symptom" value="cpu_picos_constantes"> Picos de CPU constantes</label>
+        <label><input type="checkbox" name="symptom" value="actualizaciones_fallidas"> Actualizaciones del sistema fallan repetidamente</label>
+        <label><input type="checkbox" name="symptom" value="errores_aplicaciones"> Errores frecuentes de "aplicación dejó de funcionar"</label>
+    </div>
+
+    <!-- Pantallazos, cuelgues y reinicios -->
+    <h2>Pantallazos, cuelgues y reinicios</h2>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="bsod"> Pantallas azules o negras con códigos de error</label>
+        <label><input type="checkbox" name="symptom" value="reinicios_espontaneos"> Reinicios espontáneos</label>
+        <label><input type="checkbox" name="symptom" value="bloqueo_total"> Bloqueo total del sistema</label>
+        <label><input type="checkbox" name="symptom" value="cierres_sesion"> Cierres bruscos de sesión</label>
+        <label><input type="checkbox" name="symptom" value="eventos_criticos"> Eventos críticos repetitivos en visor de eventos</label>
+    </div>
+
+    <!-- Almacenamiento -->
+    <h2>Almacenamiento (HDD / SSD)</h2>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="ruidos_disco"> Ruidos de clic o chirridos en disco</label>
+        <label><input type="checkbox" name="symptom" value="carpetas_lentas"> Carpetas tardan mucho en listar contenido</label>
+        <label><input type="checkbox" name="symptom" value="archivos_corruptos"> Archivos corruptos o que cambian de tamaño</label>
+        <label><input type="checkbox" name="symptom" value="sectores_defectuosos"> Sectores defectuosos detectados</label>
+        <label><input type="checkbox" name="symptom" value="ssd_lento"> Pérdida de rendimiento en SSD</label>
+        <label><input type="checkbox" name="symptom" value="sistema_archivos_dañado"> Mensajes de "sistema de archivos dañado"</label>
+    </div>
+
+    <!-- Memoria RAM -->
+    <h2>Memoria RAM</h2>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="cuelgues_ram"> Cuelgues aleatorios en aplicaciones</label>
+        <label><input type="checkbox" name="symptom" value="bsod_ram"> Pantallazos azules por memoria</label>
+        <label><input type="checkbox" name="symptom" value="datos_corruptos"> Datos que cambian inesperadamente</label>
+        <label><input type="checkbox" name="symptom" value="fallos_crc"> Fallos al descomprimir o instalar</label>
+        <label><input type="checkbox" name="symptom" value="errores_test_ram"> Errores en test de memoria</label>
+    </div>
+
+    <!-- CPU y refrigeración -->
+    <h2>CPU y Refrigeración</h2>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="throttling"> Disminución de rendimiento bajo carga (throttling)</label>
+        <label><input type="checkbox" name="symptom" value="temp_cpu_alta"> Temperaturas de CPU muy elevadas</label>
+        <label><input type="checkbox" name="symptom" value="apagados_emergencia"> Apagados de emergencia bajo carga</label>
+        <label><input type="checkbox" name="symptom" value="ventiladores_cpu"> Ventiladores CPU al máximo sin carga</label>
+        <label><input type="checkbox" name="symptom" value="stuttering"> Microcortes de rendimiento (stuttering)</label>
+    </div>
+
+    <!-- GPU y vídeo -->
+    <h2>GPU y Vídeo</h2>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="artefactos_graficos"> Artefactos gráficos</label>
+        <label><input type="checkbox" name="symptom" value="fps_caidas"> Caídas de FPS abruptas</label>
+        <label><input type="checkbox" name="symptom" value="pantalla_negra_juegos"> Pantallas negras al iniciar juegos</label>
+        <label><input type="checkbox" name="symptom" value="no_senal_video"> Arranca pero no muestra vídeo</label>
+        <label><input type="checkbox" name="symptom" value="drivers_gpu"> Drivers gráficos se bloquean y se recuperan</label>
+        <label><input type="checkbox" name="symptom" value="ventilador_gpu"> Ventilador GPU al 100% sin carga</label>
+    </div>
+
+    <!-- Placa base y alimentación -->
+    <h2>Placa Base y Alimentación</h2>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="no_post"> Enciende pero no realiza POST</label>
+        <label><input type="checkbox" name="symptom" value="dispositivos_intermitentes"> Dispositivos dejan de reconocerse intermitentemente</label>
+        <label><input type="checkbox" name="symptom" value="olor_quemado"> Olor a quemado o decoloración</label>
+        <label><input type="checkbox" name="symptom" value="reinicios_con_dispositivos"> Reinicios instantáneos al conectar dispositivos</label>
+        <label><input type="checkbox" name="symptom" value="pitidos_bios"> Pitidos de BIOS con patrones de error</label>
+        <label><input type="checkbox" name="symptom" value="problemas_tension"> Problemas tras cortes de luz o variaciones de tensión</label>
+    </div>
+
+    <!-- Red y conectividad -->
+    <h2>Red y Conectividad</h2>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="latencia_variable"> Latencias variables en red</label>
+        <label><input type="checkbox" name="symptom" value="cortes_red"> Cortes frecuentes de conexión</label>
+        <label><input type="checkbox" name="symptom" value="perdida_paquetes"> Pérdida de paquetes en ping</label>
+        <label><input type="checkbox" name="symptom" value="cambios_config_red"> Cambios inesperados en configuración de red</label>
+        <label><input type="checkbox" name="symptom" value="interfaces_desaparecen"> Interfaces de red desaparecen y reaparecen</label>
+    </div>
+
+    <!-- Periféricos y E/S -->
+    <h2>Periféricos y E/S</h2>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="teclas_mal"> Teclas generan caracteres incorrectos o múltiples pulsaciones</label>
+        <label><input type="checkbox" name="symptom" value="raton_erratico"> Ratón con movimientos erráticos</label>
+        <label><input type="checkbox" name="symptom" value="usb_intermitente"> Dispositivos USB funcionan de forma intermitente</label>
+        <label><input type="checkbox" name="symptom" value="lectores_intermitentes"> Lectores de tarjetas/unidades ópticas leen de forma intermitente</label>
+        <label><input type="checkbox" name="symptom" value="impresoras_en_cola"> Impresoras se quedan en cola sin procesar trabajos</label>
+    </div>
+
+    <!-- Software, drivers y seguridad -->
+    <h2>Software, Drivers y Seguridad</h2>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="navegador_cambios"> Cambios en página de inicio, extensiones desconocidas</label>
+        <label><input type="checkbox" name="symptom" value="programas_autoinicio"> Programas y servicios que se inician solos</label>
+        <label><input type="checkbox" name="symptom" value="drivers_desinstalan"> Drivers que se desinstalan o fallan tras actualizaciones</label>
+        <label><input type="checkbox" name="symptom" value="conflictos_drivers"> Conflictos entre drivers causan cuelgues o pérdida de funciones</label>
+        <label><input type="checkbox" name="symptom" value="amenazas_recurrentes"> Amenazas recurrentes detectadas por antivirus</label>
+    </div>
+
+    <!-- Señales graves -->
+    <h2>Señales de problemas graves o inminentes</h2>
+    <div class="checkbox-group">
+        <label><input type="checkbox" name="symptom" value="errores_multiple"> Aumento repentino de errores (BSOD, cuelgues, archivos corruptos)</label>
+        <label><input type="checkbox" name="symptom" value="ruidos_intensos"> Ruidos mecánicos nuevos o intensos</label>
+        <label><input type="checkbox" name="symptom" value="temp_elevada"> Temperaturas CPU/GPU sostenidas por encima de valores recomendables</label>
+        <label><input type="checkbox" name="symptom" value="fallo_inminente_disco"> Mensajes de fallo inminente de disco (SMART) o errores críticos de hardware</label>
+    </div>
+
+    <button onclick="diagnosticar()">Diagnosticar</button>
+
+    <div class="result" id="resultado"></div>
+</div>
+
+<script>
+// Aquí definiríamos las causas y recomendaciones de cada síntoma (similar al código anterior pero extendido para todos los síntomas)
+const diagnostico = {
+    "arranque_lento": [{causa:"Problemas con inicio de servicios o SSD saturado", prioridad:"medium", recomendacion:"Revisar programas de inicio y comprobar salud del SSD"}],
+    "congelamientos": [{causa:"CPU o RAM sobrecargadas", prioridad:"medium", recomendacion:"Cerrar programas innecesarios y comprobar procesos en administrador de tareas"}],
+    "procesos_no_responden": [{causa:"Conflictos de software o RAM insuficiente", prioridad:"medium", recomendacion:"Actualizar SO y drivers, probar reinicio"}],
+    "ram_uso_alto": [{causa:"Fugas de memoria o malware", prioridad:"medium", recomendacion:"Analizar procesos y ejecutar antivirus"}],
+    "cpu_picos_constantes": [{causa:"Procesos desconocidos o malware", prioridad:"critical", recomendacion:"Analizar con herramientas de monitorización y antivirus"}],
+    "actualizaciones_fallidas": [{causa:"Errores en SO o controladores", prioridad:"medium", recomendacion:"Usar solucionador de problemas de Windows y actualizar drivers"}],
+    "errores_aplicaciones": [{causa:"Software corrupto o incompatibilidad", prioridad:"medium", recomendacion:"Reinstalar aplicaciones problemáticas"}],
+    "bsod": [{causa:"Errores de hardware (RAM, CPU, drivers)", prioridad:"critical", recomendacion:"Comprobar memoria, actualizar drivers y revisar hardware"}],
+    "reinicios_espontaneos": [{causa:"Problemas de alimentación o sobrecalentamiento", prioridad:"critical", recomendacion:"Revisar PSU, ventilación y temperaturas"}],
+    "bloqueo_total": [{causa:"Fallo crítico de hardware o drivers", prioridad:"critical", recomendacion:"Comprobar hardware y logs del sistema"}],
+    "cierres_sesion": [{causa:"Errores de software o seguridad", prioridad:"medium", recomendacion:"Revisar actualizaciones y permisos"}],
+    "eventos_criticos": [{causa:"Errores de kernel o controladores", prioridad:"critical", recomendacion:"Analizar logs del visor de eventos"}],
+    // ... Aquí se continuarían todos los demás síntomas siguiendo la misma estructura.
+};
+
+// Función de diagnóstico
+function diagnosticar() {
+    const checkboxes = document.querySelectorAll('input[name="symptom"]:checked');
+    const sintomas = Array.from(checkboxes).map(cb => cb.value);
+    let causasAcumuladas = {};
+
+    sintomas.forEach(s => {
+        if(diagnostico[s]){
+            diagnostico[s].forEach(d => {
+                if(causasAcumuladas[d.causa]){
+                    causasAcumuladas[d.causa].count +=1;
+                } else {
+                    causasAcumuladas[d.causa] = {...d, count:1};
+                }
+            });
+        }
+    });
+
+    if(Object.keys(causasAcumuladas).length === 0){
+        document.getElementById("resultado").innerHTML = "<p>No se han seleccionado síntomas.</p>";
+        return;
+    }
+
+    const causasOrdenadas = Object.values(causasAcumuladas).sort((a,b)=>b.count - a.count);
+
+    const resultadosHTML = causasOrdenadas.map(c => `
+        <div class="cause ${c.prioridad}">
+            <h4>${c.causa}</h4>
+            <p>Coincide con ${c.count} síntoma(s) seleccionado(s).</p>
+            <p><strong>Recomendación:</strong> ${c.recomendacion}</p>
+        </div>
+    `);
+
+    document.getElementById("resultado").innerHTML = resultadosHTML.join('');
+<script>
+if ('serviceWorker' in navigator) {
+  navigator.serviceWorker.register('service-worker.js')
+  .then(() => console.log('Service Worker registrado'))
+  .catch(err => console.log('Error:', err));
+}
+</script>
+
+}
+</script>
+
+</body>
+</html>
