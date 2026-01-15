@@ -1,8 +1,6 @@
 <!DOCTYPE html>
 <html lang="es">
 <head>
-<link rel="manifest" href="manifest.json">
-<meta name="theme-color" content="#0d6efd">
 <meta charset="UTF-8">
 <title>Diagnóstico de Hardware Completo</title>
 <style>
@@ -21,6 +19,8 @@
     .cause h4 { margin: 0 0 5px 0; }
     .cause p { margin: 3px 0 0 0; font-size: 14px; }
 </style>
+<link rel="manifest" href="manifest.json">
+<meta name="theme-color" content="#317EFB">
 </head>
 <body>
 
@@ -199,14 +199,13 @@ function diagnosticar() {
     `);
 
     document.getElementById("resultado").innerHTML = resultadosHTML.join('');
+}
+</script>
 <script>
 if ('serviceWorker' in navigator) {
   navigator.serviceWorker.register('service-worker.js')
-  .then(() => console.log('Service Worker registrado'))
-  .catch(err => console.log('Error:', err));
-}
-</script>
-
+    .then(() => console.log('Service Worker registrado'))
+    .catch(err => console.log('Error al registrar Service Worker:', err));
 }
 </script>
 
